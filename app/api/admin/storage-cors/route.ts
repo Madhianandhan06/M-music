@@ -15,9 +15,13 @@ export async function POST(request: NextRequest) {
   const origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    process.env.APP_ORIGIN,
     ...configuredOrigins,
     ...(requestOrigin ? [requestOrigin] : []),
-  ].filter((origin) => origin.startsWith("http://") || origin.startsWith("https://"));
+  ].filter(
+    (origin): origin is string =>
+      Boolean(origin && (origin.startsWith("http://") || origin.startsWith("https://"))),
+  );
 
   try {
     const result = await configureB2Cors(origins);

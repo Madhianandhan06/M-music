@@ -13,6 +13,7 @@ Copy `.env.example` to `.env.local` and configure:
 - `B2_REGION`: the bucket's S3 region (`us-east-005` for this bucket).
 - `B2_ENDPOINT`: the bucket's S3-compatible endpoint (`s3.us-east-005.backblazeb2.com` for this bucket).
 - `B2_ALLOWED_ORIGINS`: comma-separated production origins allowed to upload and stream, such as `https://music.example.com`.
+- `APP_ORIGIN`: the deployed application origin, such as `https://m-music-xi.vercel.app`.
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: credentials for the single administrator.
 - `AUTH_SECRET`: a long random value used to sign the admin session cookie.
 
