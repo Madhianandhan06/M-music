@@ -4,6 +4,9 @@ import { Song } from "@/models/Song";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
   await connectDB();
   const { searchParams } = request.nextUrl;
   const query = searchParams.get("q")?.trim();

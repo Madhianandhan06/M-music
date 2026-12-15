@@ -1,7 +1,6 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { parseBlob } from "music-metadata";
 import { CheckCircle2, Database, HardDrive, LogOut, Music, Pencil, Trash2, UploadCloud, X, XCircle } from "lucide-react";
@@ -357,7 +356,7 @@ export default function AdminPage() {
 
   return (
     <div className="relative z-10 mx-auto w-full max-w-[1500px] px-4 pb-10 pt-5 sm:px-6 md:px-8 lg:px-10 lg:pt-8">
-      <header className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-widest text-accent">Administration</p><h1 className="mt-2 text-4xl font-bold">Music dashboard</h1></div><div className="flex items-center gap-2"><Link href="/" className="rounded-lg border border-white/10 px-3 py-2 text-sm text-zinc-300 hover:bg-white/5">Music app</Link><button onClick={async () => { await fetch("/api/auth/logout", { method: "POST" }); router.push("/login"); }} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400 hover:bg-white/5"><LogOut size={17} />Sign out</button></div></header>
+      <header className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-widest text-accent">Administration</p><h1 className="mt-2 text-4xl font-bold">Music dashboard</h1></div><div className="flex items-center gap-2"><button onClick={async () => { await fetch("/api/auth/logout", { method: "POST" }); router.push("/login"); }} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400 hover:bg-white/5"><LogOut size={17} />Sign out</button></div></header>
       <section className="mt-8 grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-white/[0.06] bg-card p-5"><Music className="text-accent" /><p className="mt-5 text-3xl font-bold">{stats.songs}</p><p className="text-sm text-zinc-500">Songs uploaded</p></div>
         <div className="rounded-xl border border-white/[0.06] bg-card p-5"><HardDrive className="text-accent" /><p className="mt-5 text-3xl font-bold">{(stats.bytes / 1024 / 1024).toFixed(1)} MB</p><p className="text-sm text-zinc-500">Storage used</p></div>
